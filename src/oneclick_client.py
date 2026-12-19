@@ -144,7 +144,9 @@ def build_nep413_signed_data(message, nonce_b64, public_key, signature,
 def build_generate_intent_request(deposit_address, signer_id, standard="nep413"):
     if standard not in SIGNING_STANDARDS:
         raise ValueError(f"unsupported signing standard: {standard}")
-    return {"depositAddress": deposit_address, "signerId": signer_id, "standard": standard}
+    # Live API requires "type" (verified 2026-12-19: 400 without it, 201 with it).
+    return {"type": "swap_transfer", "depositAddress": deposit_address,
+            "signerId": signer_id, "standard": standard}
 
 def build_submit_intent_request(signed_data):
     if not isinstance(signed_data, dict) or "standard" not in signed_data:
