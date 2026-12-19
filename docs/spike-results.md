@@ -20,3 +20,8 @@ Rowland generated Agent API key labelled rowpadi-agent, stored in Secure Vault.
 - GET /v1/network: 200, mainnet, contract outlayer.near, owner types near/passkey, one_click/custody/near operational
 - GET /v1/quotas: 200, daily_agents 1000, 4000 req/min partner, 1500 req/min key, usage 0 agents
 Agent creation/grants/funds untested.
+
+## Real tiny test 2026-12-19 (real funds, Rowland approved)
+Shield: 2.0 USDC BSC (BEP20) -> confidential balance rowlandpayz.near, out 2.0, fee 0, SUCCESS 12:01 UTC. BSC tx 0x2254e76df61ed1532f95155cd29ed24916d0002855293ed3137375339bf9eee7, intent BT3a9jfXpccg6B5C2gmydUvz9uGWEQRqAbAXJQ7qAQ4D. Verified near.com overview 2 USDC confidential.
+Unshield: 2.0 USDC confidential -> 1.989955883971184827 USDC BSC wallet 0xF932991648b729fc375Dc2757D8C002825c36BCD, fee ~0.01004, SUCCESS 13:32 UTC via near.com Universal Send (USDC, BNB Smart Chain), tx 66A3AB31mgfBwk1hhvEWtYxYxiHGmp4gtoVuawU2LiDN. Verified BSC balance 2.977170232733759 USDC, confidential $0.
+API lesson: POST /v0/generate-intent requires "type":"swap_transfer" (400 without, 201 with); client fixed. Mobile near-connect signing pages failed; official near.com completed unshield. nearcom CLI connected read-only; payment requests not yet offered for account.
